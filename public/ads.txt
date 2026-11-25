@@ -1,0 +1,3 @@
+# ads.txt for seo.beesvia.com
+# Format: <ad system domain>, <publisher ID>, <relationship>, <certification authority ID>
+google.com, pub-6678397214278641, DIRECT, f08c47fec0942fa0
