@@ -6,6 +6,7 @@ import type { Dictionary } from "@/i18n/dictionaries";
 /** One-line, non-intrusive sponsored recommendation. Place directly below tool results. */
 export default function AffiliateBanner({ kind, dict }: { kind: AffiliateKind; dict: Dictionary }) {
   const partners = affiliatePartners[kind];
+  if (partners.length === 0) return null;
   const copy = dict.affiliate[kind];
   return (
     <div className="flex flex-wrap items-center gap-x-3 gap-y-2 rounded-lg border border-slate-200 bg-slate-50 px-4 py-2.5 text-sm dark:border-slate-800 dark:bg-slate-900/60">
