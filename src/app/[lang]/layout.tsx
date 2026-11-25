@@ -17,6 +17,11 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   applicationName: "SEO Toolkit Hub",
   robots: { index: true, follow: true },
+  verification: {
+    other: {
+      "naver-site-verification": "cb3ededc2071c9cdd53e6c8e4062f601eaaa548f",
+    },
+  },
 };
 
 export function generateStaticParams() {
