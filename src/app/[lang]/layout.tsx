@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Geist, Geist_Mono } from "next/font/google";
 import Script from "next/script";
+import { Analytics } from "@vercel/analytics/next";
 import "../globals.css";
 import { hasLocale, locales } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
@@ -73,6 +74,7 @@ export default async function RootLayout({
           {children}
         </main>
         <Footer lang={lang} dict={dict} />
+        <Analytics />
       </body>
     </html>
   );
