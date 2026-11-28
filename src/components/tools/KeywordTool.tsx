@@ -1,15 +1,35 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Sparkles } from "lucide-react";
 import type { ToolProps } from "./types";
-import { Btn, Card, CodeBlock, CopyButton, DownloadButton, Field, HistoryPanel, IssueList, fmt, inputCls } from "./kit";
+import { Btn, Card, CodeBlock, CopyButton, DownloadButton, Field, HistoryPanel, IssueList, ShareButton, fmt, inputCls, readQuery } from "./kit";
 import { useHistory } from "@/hooks/useHistory";
 import { emptyKeywords, mixKeywords, sampleKeywords, type KeywordState } from "@/lib/keywords";
 import { csvEscape } from "@/lib/utm";
 
 export default function KeywordTool({ ui, common, banner }: ToolProps<"keyword">) {
   const [s, setS] = useState<KeywordState>(emptyKeywords);
+
+  useEffect(() => {
+    const q = readQuery();
+    if (!q.size) return;
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setS((p) => ({
+      groups: [
+        q.get("g1") ?? p.groups[0],
+        q.get("g2") ?? p.groups[1],
+        q.get("g3") ?? p.groups[2],
+        q.get("g4") ?? p.groups[3],
+      ],
+      separator: q.has("sep") ? (q.get("sep") ?? " ") : p.separator,
+      lowercase: q.get("lc") !== "0",
+      dedupe: q.get("dd") !== "0",
+      broad: q.get("br") !== "0",
+      phrase: q.get("ph") === "1",
+      exact: q.get("ex") === "1",
+    }));
+  }, []);
 
   const { list, truncated } = useMemo(() => mixKeywords(s), [s]);
   const txt = useMemo(() => list.join("\n"), [list]);
@@ -108,6 +128,22 @@ export default function KeywordTool({ ui, common, banner }: ToolProps<"keyword">
           title={list.length > 0 ? `${ui.outputTitle} · ${fmt(ui.count, { n: list.length })}` : ui.outputTitle}
           actions={
             <>
+              <ShareButton
+                label={common.shareLink}
+                copiedLabel={common.linkCopied}
+                params={{
+                  g1: s.groups[0] || undefined,
+                  g2: s.groups[1] || undefined,
+                  g3: s.groups[2] || undefined,
+                  g4: s.groups[3] || undefined,
+                  sep: s.separator !== " " ? s.separator : undefined,
+                  lc: s.lowercase ? undefined : "0",
+                  dd: s.dedupe ? undefined : "0",
+                  br: s.broad ? undefined : "0",
+                  ph: s.phrase ? "1" : undefined,
+                  ex: s.exact ? "1" : undefined,
+                }}
+              />
               <CopyButton text={txt} label={common.copy} copiedLabel={common.copied} disabled={list.length === 0} />
               <DownloadButton filename="keywords.txt" content={txt} label={ui.downloadTxt} disabled={list.length === 0} />
               <DownloadButton filename="keywords.csv" content={csv} mime="text/csv" label={ui.downloadCsv} disabled={list.length === 0} />

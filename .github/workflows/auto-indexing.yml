@@ -1,0 +1,33 @@
+name: Auto Indexing (IndexNow & Google)
+
+on:
+  push:
+    branches:
+      - main
+  schedule:
+    # Weekly re-submission every Monday at 00:00 UTC
+    - cron: "0 0 * * 1"
+  workflow_dispatch:
+
+jobs:
+  submit-urls:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Wait for Vercel deployment on push
+        if: github.event_name == 'push'
+        run: sleep 75
+
+      - name: Submit sitemap URLs to IndexNow (Naver/Bing) & Google Indexing API
+        env:
+          SITE_URL: https://seo.beesvia.com
+          INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}
+          GOOGLE_INDEXING_SA_JSON: ${{ secrets.GOOGLE_INDEXING_SA_JSON }}
+        run: node scripts/auto-index.mjs

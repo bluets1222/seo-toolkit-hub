@@ -54,6 +54,21 @@ export default async function HubPage({ params }: { params: Promise<{ lang: stri
             ))}
           </ul>
           <div className="mt-6 flex flex-col items-center gap-4">
+            <div className="flex flex-wrap items-center justify-center gap-2">
+              <span className="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
+                {h.featuredLabel}:
+              </span>
+              {h.featuredChips.map((chip) => (
+                <Link
+                  key={chip.slug}
+                  href={`/${lang}/${chip.slug}`}
+                  className="inline-flex items-center gap-1.5 rounded-full border border-brand-200 bg-brand-50 px-3.5 py-1.5 text-xs font-semibold text-brand-700 transition hover:border-brand-500 hover:bg-brand-100 dark:border-brand-500/40 dark:bg-brand-600/20 dark:text-brand-300 dark:hover:bg-brand-600/30"
+                >
+                  {chip.label}
+                  <ArrowRight className="size-3.5" aria-hidden />
+                </Link>
+              ))}
+            </div>
             <a
               href="#tools"
               className="inline-flex items-center gap-2 rounded-lg bg-brand-600 px-5 py-2.5 font-semibold text-white shadow hover:bg-brand-700"

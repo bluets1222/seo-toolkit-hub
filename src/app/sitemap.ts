@@ -3,8 +3,11 @@ import { locales } from "@/i18n/config";
 import { localizedUrl } from "@/lib/seo";
 import { tools } from "@/lib/tools";
 
+/** Fixed ISO date string keeps sitemap prerendering deterministic under cacheComponents. */
+const LAST_MODIFIED = process.env.NEXT_PUBLIC_BUILD_DATE ?? "2026-11-28";
+
 /**
- * Every locale × every path, with hreflang alternates.
+ * Every locale × every path, with hreflang alternates and <lastmod>.
  * Tool pages are included as soon as `ready: true` in src/lib/tools.ts.
  */
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -26,6 +29,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return paths.flatMap(({ path, priority, changeFrequency }) =>
     locales.map((lang) => ({
       url: localizedUrl(lang, path),
+      lastModified: LAST_MODIFIED,
       changeFrequency,
       priority,
       alternates: {
